@@ -1,0 +1,55 @@
+name: Publicar catálogo
+
+# Lee la hoja de Google, construye la página y la publica en GitHub Pages.
+# Corre cada hora, con cada push a main y a mano (Actions > Publicar catálogo > Run workflow,
+# o `gh workflow run publicar.yml`).
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # para guardar la copia de los datos en datos/proveedores.json
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Construir desde la hoja de Google
+        run: python3 scripts/construir.py
+
+      - name: Guardar copia de los datos si cambiaron
+        run: |
+          if [ -n "$(git status --porcelain -- datos/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add datos/
+            git commit -m "Datos: copia de la hoja del $(TZ=America/Bogota date '+%Y-%m-%d %H:%M')"
+            git push
+          else
+            echo "Sin cambios en los datos."
+          fi
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4
