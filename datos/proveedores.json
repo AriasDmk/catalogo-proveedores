@@ -79,33 +79,6 @@
       ],
       "nit": "805.019.025-8",
       "notas": "Fax 880 09 12. Falta confirmar WhatsApp y horario."
-    },
-    {
-      "id": "prueba-de-conexion-se-borra",
-      "nombre": "PRUEBA de conexión (se borra)",
-      "que_venden": "Fila de prueba para comprobar que la página lee la hoja.",
-      "productos": [
-        "Producto de prueba"
-      ],
-      "palabras_clave": [
-        "prueba"
-      ],
-      "categorias": [
-        "Prueba"
-      ],
-      "direccion": "",
-      "ciudad": "Cali",
-      "telefono": "",
-      "telefono_marcar": "",
-      "whatsapp": "",
-      "whatsapp_enlace": "",
-      "correo": "",
-      "web": "",
-      "horario": "",
-      "como_llegar": "https://www.google.com/maps/search/?api=1&query=Cali%2C%20Colombia",
-      "fotos": [],
-      "nit": "",
-      "notas": ""
     }
   ]
 }
