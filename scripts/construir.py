@@ -11,7 +11,7 @@ Uso:
     python scripts/construir.py                  # lee la hoja (config.json)
     python scripts/construir.py --csv datos.csv  # lee un CSV local (pruebas)
 
-Solo usa la biblioteca estándar de Python 3.9+.
+Solo usa la biblioteca estándar de Python 3.10+.
 """
 from __future__ import annotations
 
@@ -491,8 +491,8 @@ def construir(texto_csv: str, cfg: dict, permitir_vacio: bool) -> None:
     url = cfg["url_sitio"]
 
     (SALIDA / "index.html").write_text(pagina(provs, cfg, revisado, versiones),
-                                       encoding="utf-8")
-    (SALIDA / "llms.txt").write_text(llms_txt(provs, cfg, revisado), encoding="utf-8")
+                                       encoding="utf-8", newline="\n")
+    (SALIDA / "llms.txt").write_text(llms_txt(provs, cfg, revisado), encoding="utf-8", newline="\n")
     publico = [{**p, "fotos": [absoluta(url, f) for f in p["fotos"]],
                 "ficha": f"{url}#{p['id']}"} for p in provs]
     (SALIDA / "proveedores.json").write_text(json.dumps({
@@ -504,12 +504,12 @@ def construir(texto_csv: str, cfg: dict, permitir_vacio: bool) -> None:
         "zona_horaria": "America/Bogota",
         "total": len(provs),
         "proveedores": publico,
-    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     escribir_csv(provs, SALIDA / "proveedores.csv")
 
     COPIA.parent.mkdir(exist_ok=True)
     COPIA.write_text(json.dumps({"proveedores": provs}, ensure_ascii=False, indent=2) + "\n",
-                     encoding="utf-8")
+                     encoding="utf-8", newline="\n")
     print(f"Listo: {len(provs)} proveedor(es) en {SALIDA}")
 
 
