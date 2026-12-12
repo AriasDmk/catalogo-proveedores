@@ -66,8 +66,8 @@
       "ciudad": "Cali",
       "telefono": "602 880 0908",
       "telefono_marcar": "+576028800908",
-      "whatsapp": "",
-      "whatsapp_enlace": "",
+      "whatsapp": "313 644 7881",
+      "whatsapp_enlace": "https://wa.me/573136447881",
       "correo": "ferroacoples@hotmail.com",
       "web": "",
       "horario": "",
@@ -78,7 +78,7 @@
         "fotos/ferroacoples-local.jpg"
       ],
       "nit": "805.019.025-8",
-      "notas": "Fax 880 09 12. Falta confirmar WhatsApp y horario."
+      "notas": "Fax 880 09 12. Falta confirmar horario."
     }
   ]
 }
