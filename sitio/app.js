@@ -33,10 +33,18 @@
   var conteo = document.querySelector('.conteo');
   var parcial = document.querySelector('.aviso-parcial');
   var vacio = document.querySelector('.vacio');
-  var textoVacio = vacio && vacio.querySelector('[data-texto]');
   var categoria = '';
 
-  if (!campo || !tarjetas.length) return;
+  if (!campo || !tarjetas.length || !vacio) return;
+
+  // Mensajes que solo tienen sentido al buscar: se crean aquí y no van en el HTML,
+  // para que quien lea la página sin JavaScript (por ejemplo un LLM) no los tome como datos.
+  parcial.textContent = 'Ningún proveedor tiene todo eso junto. Estos tienen parte de lo que buscas.';
+  vacio.innerHTML = '<p class="vacio-titulo">No encontré <q data-texto></q>.</p>' +
+    '<p>Prueba con una palabra más simple, como «manguera» o «abrazadera».</p>' +
+    '<button type="button" class="boton" data-reiniciar><span class="boton-texto">' +
+    '<span>Ver todos los proveedores</span></span></button>';
+  var textoVacio = vacio.querySelector('[data-texto]');
 
   function contar(n) {
     return n === 0 ? 'Ningún proveedor' : n === 1 ? '1 proveedor' : n + ' proveedores';

@@ -385,13 +385,9 @@ def pagina(provs: list[dict], cfg: dict, revisado: str, versiones: dict) -> str:
 
   <main id="resultados" tabindex="-1">
     <p class="conteo" aria-live="polite">{conteo}</p>
-    <p class="aviso-parcial" hidden>Ningún proveedor tiene todo eso junto. Estos tienen parte de lo que buscas.</p>
+    <p class="aviso-parcial" hidden></p>
     {tarjetas if provs else ''}
-    <div class="vacio" {'hidden' if provs else ''}>
-      <p class="vacio-titulo">{'No encontré <q data-texto></q>.' if provs else 'Todavía no hay proveedores.'}</p>
-      <p>{'Prueba con una palabra más simple, como «manguera» o «abrazadera».' if provs else 'Se agregan en la hoja de cálculo del catálogo.'}</p>
-      {'<button type="button" class="boton" data-reiniciar><span class="boton-texto"><span>Ver todos los proveedores</span></span></button>' if provs else ''}
-    </div>
+    {'<div class="vacio" hidden></div>' if provs else '<div class="vacio"><p class="vacio-titulo">Todavía no hay proveedores.</p><p>Se agregan en la hoja de cálculo del catálogo.</p></div>'}
   </main>
 
   <footer class="pie">
